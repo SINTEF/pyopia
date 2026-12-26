@@ -1421,7 +1421,7 @@ def vd_to_nc(volume_distribution, dias):
         number concentration (scaling is the same unit as the input vd).
         If vd is a 2d array [time, vd_bins], nc will be the concentration for row
     """
-    number_distribution = vd_to_nd(dias, volume_distribution)
+    number_distribution = vd_to_nd(volume_distribution, dias)
     if np.ndim(number_distribution) > 1:
         number_concentration = np.sum(number_distribution, axis=1)
     else:
